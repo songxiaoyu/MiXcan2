@@ -110,13 +110,14 @@ Validated final MD outputs:
 ```text
 results/final_md/
   smixcan_result3_method_direction_corrected.csv
+  predixcanlike_result_direction_corrected.csv
   result3_overlap_direction_validation.csv
   validation_summary.csv
 ```
 
-The final MD table contains 177 rows: 123 Result3-overlap rows and 54 rows for
-six newly added genes. It contains no PrediXcan-like rows and no
-multiple-testing columns.
+The final S-MiXcan table contains 177 rows: 123 Result3-overlap rows and 54
+rows for six newly added genes. The separate PrediXcan-like comparator contains
+60 rows for 20 genes. Neither table contains multiple-testing columns.
 
 ## Acceptance criteria
 

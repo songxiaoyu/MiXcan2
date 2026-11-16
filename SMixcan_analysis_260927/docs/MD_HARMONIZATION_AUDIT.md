@@ -49,6 +49,7 @@ two-sided p-value.
 
 - `data/derived/md_results_corrected_reg0p001_all_models.csv`
 - `results/final_md/smixcan_result3_method_direction_corrected.csv`
+- `results/final_md/predixcanlike_result_direction_corrected.csv`
 
 The former dated result directories were removed from the active GitHub
 project during the latest-only reorganization. They are not required to

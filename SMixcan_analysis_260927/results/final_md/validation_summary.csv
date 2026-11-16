@@ -8,6 +8,10 @@ result3_overlap_models,41
 new_gene_rows,54
 new_genes,6
 new_gene_models,18
+predixcanlike_rows,60
+predixcanlike_genes,20
+predixcanlike_models,20
+predixcanlike_equal_statistics_rows,60
 exact_matched_snp_rows,123
 p_join_equal_within_1e_12,123
 direction_reversed_cell_1_within_1e_12,123

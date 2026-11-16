@@ -64,6 +64,7 @@ It contains:
 
 ```text
 smixcan_result3_method_direction_corrected_20261113.csv
+predixcanlike_result_direction_corrected_20261113.csv
 RESULT3_DIRECTION_CORRECTED_REPRODUCTION_GUIDE_20261113.md
 ```
 

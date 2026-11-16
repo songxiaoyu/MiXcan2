@@ -52,6 +52,16 @@ results/final_md/smixcan_result3_method_direction_corrected.csv
 It contains only S-MiXcan rows and ends at `p_join`; no multiple-testing
 columns are added.
 
+The PrediXcan-like comparator is written separately:
+
+```text
+results/final_md/predixcanlike_result_direction_corrected.csv
+```
+
+It contains 60 rows for 20 genes across DA, NDA, and PMD. PrediXcan-like
+models have identical weights in the two stored weight columns, so
+`Z_cell_1 = Z_cell_2` and `p_cell_1 = p_cell_2 = p_join` in every row.
+
 Expected composition:
 
 | Status | Genes | Models | Rows across DA/NDA/PMD |
@@ -85,6 +95,24 @@ For all 123 Result3-overlap rows:
 
 The sign reversal is intentional. Result3 used the wrong MD allele direction;
 two-sided p-values are unchanged when the Z-score sign is reversed.
+
+## Regularization and the September comparison
+
+The fixed scale `0.001` is applied during the association test, not during
+prediction-model training. The function adds the scale to the diagonal of the
+predicted-expression correlation matrix before inversion in the joint test.
+
+Cell-type-specific models usually enter this joint regularized calculation,
+so changing the scale from the September value `0.1` to `0.001` changes some
+cell-component and joint p-values. Non-specific and PrediXcan-like models have
+identical or perfectly collinear predicted-expression columns. They therefore
+use the separate-model fallback and bypass the matrix inversion and its
+regularization. In a controlled comparison of the two scales, all 162
+non-specific rows had identical p-values, whereas only 3 of 75
+cell-type-specific rows had an identical `p_join`.
+
+The allele-orientation correction itself only reverses Z-score signs; it does
+not change two-sided p-values.
 
 Diagnostic outputs:
 

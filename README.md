@@ -48,7 +48,8 @@ The dated collaborator delivery is:
 
 The final MD table uses the Result3 marker-matching strategy with 503-sample
 European LD references and indel support, while correcting the Result3
-Z-score direction.
+Z-score direction. The delivery includes a separate PrediXcan-like comparator
+table.
 
 ## Publications
 

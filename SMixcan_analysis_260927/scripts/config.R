@@ -37,7 +37,10 @@ dir.create(results_dir, recursive = TRUE, showWarnings = FALSE)
 normalized_weights_file <- file.path(work_dir, "weights_normalized.csv")
 weights_manifest_file <- file.path(results_dir, "weight_coverage_manifest.csv")
 
-github_raw_base <- "https://raw.githubusercontent.com/songxiaoyu/MiXcan2/main/Data"
+github_raw_base <- paste0(
+  "https://raw.githubusercontent.com/songxiaoyu/MiXcan2/main/",
+  "SMixcan_analysis_260927/data"
+)
 
 md_repro_files <- c(
   DA = "DA_MetaResultswInfo_20210609_hg38_repro_subset.txt",

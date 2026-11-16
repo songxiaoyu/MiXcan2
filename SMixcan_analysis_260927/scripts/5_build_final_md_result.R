@@ -27,7 +27,12 @@ output_dir <- Sys.getenv(
   "SMIXCAN_FINAL_MD_DIR",
   unset = file.path(workflow_dir, "results", "final_md")
 )
+delivery_dir <- Sys.getenv(
+  "SMIXCAN_MD_DELIVERY_DIR",
+  unset = file.path(workflow_dir, "MD_SMiXcan_delivery_Sinan_20261113")
+)
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(delivery_dir, recursive = TRUE, showWarnings = FALSE)
 
 missing_files <- c(new_result_file, result3_file)[
   !file.exists(c(new_result_file, result3_file))
@@ -67,8 +72,12 @@ if (length(setdiff(required_old, names(result3)))) {
   stop("The Result3 table is missing required columns.")
 }
 
-# PrediXcan-like rows remain a separate comparator and are not included in the
-# collaborator-facing S-MiXcan table.
+# Keep PrediXcan-like results as a separate comparator table. These models use
+# identical weights in both columns, so their duplicated cell statistics and
+# combined p-value must agree.
+predixcan <- new_result[model_type == "predixcanlike"]
+predixcan[, model_status := "predixcanlike_comparator"]
+
 final <- new_result[model_type != "predixcanlike"]
 result3_models <- unique(result3[, ..key])
 result3_models[, in_result3 := TRUE]
@@ -90,6 +99,8 @@ column_order <- c(
 )
 setcolorder(final, column_order)
 setorder(final, model_status, model_type, gene_id, outcome)
+setcolorder(predixcan, column_order)
+setorder(predixcan, gene_id, outcome)
 
 comparison <- merge(
   final[model_status == "result3_overlap"],
@@ -117,6 +128,10 @@ summary <- data.table(
     "new_gene_rows",
     "new_genes",
     "new_gene_models",
+    "predixcanlike_rows",
+    "predixcanlike_genes",
+    "predixcanlike_models",
+    "predixcanlike_equal_statistics_rows",
     "exact_matched_snp_rows",
     "p_join_equal_within_1e_12",
     "direction_reversed_cell_1_within_1e_12",
@@ -141,6 +156,15 @@ summary <- data.table(
       model_status == "new_gene",
       paste(model_type, gene_id, training_model_type)
     ]),
+    nrow(predixcan),
+    uniqueN(predixcan$gene_id),
+    uniqueN(predixcan[, paste(model_type, gene_id, training_model_type)]),
+    predixcan[
+      abs(Z_cell_1 - Z_cell_2) < 1e-12 &
+        abs(p_cell_1 - p_cell_2) < 1e-12 &
+        abs(p_cell_1 - p_join) < 1e-12,
+      .N
+    ],
     sum(comparison$matched_snp_diff == 0),
     sum(abs(comparison$p_join_diff) < 1e-12),
     sum(abs(comparison$Z_cell_1_direction_check) < 1e-12),
@@ -156,7 +180,14 @@ stopifnot(
   uniqueN(final$gene_id) == 21L,
   final[model_status == "result3_overlap", .N] == 123L,
   final[model_status == "new_gene", .N] == 54L,
+  nrow(predixcan) == 60L,
+  uniqueN(predixcan$gene_id) == 20L,
+  all(predixcan$training_model_type == "NonSpecific"),
+  all(abs(predixcan$Z_cell_1 - predixcan$Z_cell_2) < 1e-12),
+  all(abs(predixcan$p_cell_1 - predixcan$p_cell_2) < 1e-12),
+  all(abs(predixcan$p_cell_1 - predixcan$p_join) < 1e-12),
   !anyNA(final$p_join),
+  !anyNA(predixcan$p_join),
   all(comparison$matched_snp_diff == 0),
   all(abs(comparison$p_join_diff) < 1e-12),
   all(abs(comparison$Z_cell_1_direction_check) < 1e-12),
@@ -168,10 +199,30 @@ fwrite(
   file.path(output_dir, "smixcan_result3_method_direction_corrected.csv")
 )
 fwrite(
+  predixcan,
+  file.path(output_dir, "predixcanlike_result_direction_corrected.csv")
+)
+fwrite(
   comparison,
   file.path(output_dir, "result3_overlap_direction_validation.csv")
 )
 fwrite(summary, file.path(output_dir, "validation_summary.csv"))
 
+fwrite(
+  final,
+  file.path(
+    delivery_dir,
+    "smixcan_result3_method_direction_corrected_20261113.csv"
+  )
+)
+fwrite(
+  predixcan,
+  file.path(
+    delivery_dir,
+    "predixcanlike_result_direction_corrected_20261113.csv"
+  )
+)
+
 cat("Result3-compatible direction-corrected result written to:", output_dir, "\n")
+cat("Collaborator delivery updated in:", delivery_dir, "\n")
 print(summary)

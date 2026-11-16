@@ -7,11 +7,15 @@ the active GitHub project.
 
 ## Final collaborator delivery
 
-Submit the two files under:
+Submit the three files under:
 
 ```text
 MD_SMiXcan_delivery_Sinan_20261113/
 ```
+
+- `smixcan_result3_method_direction_corrected_20261113.csv`
+- `predixcanlike_result_direction_corrected_20261113.csv`
+- `RESULT3_DIRECTION_CORRECTED_REPRODUCTION_GUIDE_20261113.md`
 
 The final MD result uses:
 
@@ -33,7 +37,8 @@ Final composition:
 | New genes | 6 | 18 | 54 |
 | Total | 21 | 59 | 177 |
 
-The final table excludes PrediXcan-like rows and does not apply
+The S-MiXcan table excludes PrediXcan-like rows. The separate comparator table
+contains 60 PrediXcan-like rows for 20 genes. Neither table applies
 multiple-testing correction.
 
 ## Project layout
@@ -73,7 +78,8 @@ bash SMixcan_analysis_260927/scripts/run_all.sh
 
 The default regularization is fixed scale `0.001`. Intermediate outputs are
 written to ignored directories under `work/` and `results/current_run/`.
-The validated MD table is written to `results/final_md/`.
+The validated S-MiXcan and PrediXcan-like MD tables are written to
+`results/final_md/` and copied to the dated collaborator delivery directory.
 
 To rebuild only the final MD table from the included corrected input and
 Result3 benchmark:
