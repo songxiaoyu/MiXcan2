@@ -42,14 +42,17 @@ The maintained summary-statistics workflow is documented in:
 - [`SMixcan_analysis_260927/README.md`](SMixcan_analysis_260927/README.md)
 - [`SMixcan_analysis_260927/docs/WORKFLOW.md`](SMixcan_analysis_260927/docs/WORKFLOW.md)
 
-The dated collaborator delivery is:
+The primary September-compatible, direction-corrected collaborator delivery is:
+
+- [`SMixcan_analysis_260927/MD_SMiXcan_delivery_Sinan_20261116_scale0p1/`](SMixcan_analysis_260927/MD_SMiXcan_delivery_Sinan_20261116_scale0p1/)
+
+This delivery uses the original September fixed regularization scale `0.1`,
+preserves the September SNP matching and p-values, and corrects the MD Z-score
+direction. It includes separate S-MiXcan and PrediXcan-like tables.
+
+The earlier scale-`0.001` delivery remains unchanged for sensitivity review:
 
 - [`SMixcan_analysis_260927/MD_SMiXcan_delivery_Sinan_20261113/`](SMixcan_analysis_260927/MD_SMiXcan_delivery_Sinan_20261113/)
-
-The final MD table uses the Result3 marker-matching strategy with 503-sample
-European LD references and indel support, while correcting the Result3
-Z-score direction. The delivery includes a separate PrediXcan-like comparator
-table.
 
 ## Publications
 

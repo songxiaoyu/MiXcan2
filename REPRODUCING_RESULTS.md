@@ -50,33 +50,47 @@ The pipeline performs:
 3. LD-reference list preparation and optional reference generation;
 4. GWAS preparation and association testing;
 5. result combination; and
-6. construction and validation of the corrected Result3-compatible MD table.
+6. construction and validation of the September-compatible, direction-corrected MD table.
 
 ## 4. Final MD Result
 
-The final reviewable delivery is stored directly in:
+The primary reviewable delivery is stored directly in:
 
 ```text
-SMixcan_analysis_260927/MD_SMiXcan_delivery_Sinan_20261113/
+SMixcan_analysis_260927/MD_SMiXcan_delivery_Sinan_20261116_scale0p1/
 ```
 
 It contains:
 
 ```text
-smixcan_result3_method_direction_corrected_20261113.csv
-predixcanlike_result_direction_corrected_20261113.csv
-RESULT3_DIRECTION_CORRECTED_REPRODUCTION_GUIDE_20261113.md
+smixcan_september_direction_corrected_scale0p1_20261116.csv
+predixcanlike_september_direction_corrected_scale0p1_20261116.csv
+SEPTEMBER_DIRECTION_CORRECTION_GUIDE_20261116.md
 ```
 
 Supporting validation files are in:
 
 ```text
+SMixcan_analysis_260927/results/final_md_scale0p1_20261116/
+```
+
+This result uses the original September fixed regularization scale `0.1` and
+model set. Validation requires all 237 rows to retain identical input and
+matched SNP counts and identical two-sided p-values while both cell-specific
+Z-scores reverse sign. The final tables include all models from the September
+2026 weight table and omit multiple-testing columns.
+
+The previous scale-`0.001` delivery has not been overwritten. It remains at:
+
+```text
+SMixcan_analysis_260927/MD_SMiXcan_delivery_Sinan_20261113/
 SMixcan_analysis_260927/results/final_md/
 ```
 
-The final method preserves the newer Result3 SNP matching, 503-sample European
-LD reference, and indel support, while correcting the MD Z-score direction and
-adding results for genes present only in the September 2026 weight table.
+Changing the regularization scale can alter cell-type-specific joint-test
+Z-score magnitudes and p-values. The scale-`0.001` output is therefore retained
+as a separate sensitivity result rather than presented as the primary
+direction-only September correction.
 
 ## 5. Archived Material
 

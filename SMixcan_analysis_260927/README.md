@@ -1,45 +1,49 @@
 # S-MiXcan analysis with updated prediction weights
 
 This directory contains the current, reviewable S-MiXcan workflow for the
-September 2026 prediction weights. Historical Result2 compatibility code,
-earlier result directories, caches, and raw large downloads are not part of
-the active GitHub project.
+September 2026 prediction weights. Historical caches and large raw downloads
+are not part of the active GitHub project.
 
-## Final collaborator delivery
+## Primary collaborator delivery
 
-Submit the three files under:
+The primary correction for Joe is:
+
+```text
+MD_SMiXcan_delivery_Sinan_20261116_scale0p1/
+```
+
+It contains:
+
+- `smixcan_september_direction_corrected_scale0p1_20261116.csv`
+- `predixcanlike_september_direction_corrected_scale0p1_20261116.csv`
+- `SEPTEMBER_DIRECTION_CORRECTION_GUIDE_20261116.md`
+
+This delivery keeps the September fixed regularization scale `0.1`, prediction
+weights, SNP inputs, matched SNP sets, and LD references unchanged. Across all
+237 rows, the corrected Z-scores are exact negatives of September and all
+two-sided p-values are identical.
+
+Composition:
+
+| Model group | Genes | Models | Rows across DA/NDA/PMD |
+|---|---:|---:|---:|
+| Epithelial, fibroblast, and adipose S-MiXcan | 21 | 59 | 177 |
+| PrediXcan-like comparator | 20 | 20 | 60 |
+| Total | 21 | 79 | 237 |
+
+Neither table applies multiple-testing correction.
+
+## Previous delivery retained
+
+The November 13 scale-`0.001` Result3-compatible delivery remains unchanged at:
 
 ```text
 MD_SMiXcan_delivery_Sinan_20261113/
 ```
 
-- `smixcan_result3_method_direction_corrected_20261113.csv`
-- `predixcanlike_result_direction_corrected_20261113.csv`
-- `RESULT3_DIRECTION_CORRECTED_REPRODUCTION_GUIDE_20261113.md`
-
-The final MD result uses:
-
-- Result3 allele-ID matching and the 503-sample EUR LD reference;
-- indel and palindromic-variant support;
-- fixed regularization scale `0.001`;
-- corrected MD effect/non-effect allele orientation;
-- September 2026 weights, including six genes absent from Result3.
-
-Result3 had the wrong MD Z-score direction. For 123 overlapping rows, the
-final table reproduces its matched SNP counts and two-sided p-values while
-reversing both cell-component Z scores to the corrected direction.
-
-Final composition:
-
-| Status | Genes | Models | Rows |
-|---|---:|---:|---:|
-| Result3 overlap | 15 | 41 | 123 |
-| New genes | 6 | 18 | 54 |
-| Total | 21 | 59 | 177 |
-
-The S-MiXcan table excludes PrediXcan-like rows. The separate comparator table
-contains 60 PrediXcan-like rows for 20 genes. Neither table applies
-multiple-testing correction.
+Its supporting result files are retained under
+`results/final_md/`. It is a separate method/sensitivity result and
+is not the primary September correction.
 
 ## Project layout
 
@@ -64,7 +68,10 @@ SMixcan_analysis_260927/
     run_all.sh
   inputs/
   data/
-  results/final_md/
+  results/
+    final_md_scale0p1_20261116/  Primary scale-0.1 correction
+    final_md/                    Previous scale-0.001 result, unchanged
+  MD_SMiXcan_delivery_Sinan_20261116_scale0p1/
   MD_SMiXcan_delivery_Sinan_20261113/
 ```
 
@@ -76,34 +83,36 @@ From the repository root:
 bash SMixcan_analysis_260927/scripts/run_all.sh
 ```
 
-The default regularization is fixed scale `0.001`. Intermediate outputs are
+The default regularization is fixed scale `0.1`. Intermediate outputs are
 written to ignored directories under `work/` and `results/current_run/`.
-The validated S-MiXcan and PrediXcan-like MD tables are written to
-`results/final_md/` and copied to the dated collaborator delivery directory.
+The primary corrected MD tables are written to
+`results/final_md_scale0p1_20261116/` and copied
+to the November 16 collaborator delivery.
 
-To rebuild only the final MD table from the included corrected input and
-Result3 benchmark:
+To rebuild only the primary corrected MD tables:
 
 ```bash
 Rscript SMixcan_analysis_260927/scripts/5_build_final_md_result.R
 ```
 
-Step 5 performs all row-count, SNP-count, p-value, and direction checks and
-stops if validation fails.
+Step 5 validates exact model coverage, SNP counts, p-value preservation, and
+Z-score reversal against the original September table and stops if any check
+fails.
 
 ## Documentation
 
 - [Current workflow](docs/WORKFLOW.md)
 - [MD harmonization audit](docs/MD_HARMONIZATION_AUDIT.md)
-- [Result3 direction-corrected result](docs/RESULT3_DIRECTION_CORRECTED_WORKFLOW.md)
+- [Previous Result3 scale-0.001 workflow](docs/RESULT3_DIRECTION_CORRECTED_WORKFLOW.md)
+- [Primary September correction guide](MD_SMiXcan_delivery_Sinan_20261116_scale0p1/SEPTEMBER_DIRECTION_CORRECTION_GUIDE_20261116.md)
 
 ## Inputs retained in Git
 
 - September 2026 weights;
 - compact MD and BCAC analysis inputs;
 - per-gene 1000 Genomes EUR `.bim` and `_012.raw` files;
-- Result3 validation benchmark;
-- corrected `0.001` MD input used to build the final table.
+- original September wrong-direction benchmark;
+- corrected scale-`0.1` MD input used to build the primary tables;
+- previous scale-`0.001` input and Result3 benchmark.
 
 Complete raw GWAS downloads and generated caches are intentionally excluded.
-They are not required to reproduce the included final MD table.

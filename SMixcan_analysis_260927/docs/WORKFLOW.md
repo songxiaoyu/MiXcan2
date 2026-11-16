@@ -1,35 +1,39 @@
 # Current workflow
 
 This document describes the active S-MiXcan workflow using the September 2026
-prediction weights. Historical Result2 analyses and earlier result directories
-are intentionally excluded from the GitHub project.
+prediction weights.
 
-## Method used for the final MD result
+## Primary MD correction
 
-The final mammographic-density result uses:
+The primary mammographic-density correction keeps the complete September
+analysis setting:
 
-- Result3 marker-ID matching;
-- the 503-sample 1000 Genomes EUR reference;
-- indel and palindromic-variant support;
-- fixed regularization scale `0.001`;
-- corrected MD effect/non-effect allele orientation;
-- the September 2026 weights, including six genes absent from Result3.
+- September 2026 prediction weights;
+- the same SNP inputs and matched SNP sets;
+- the same per-gene EUR LD references;
+- fixed regularization scale `0.1`;
+- corrected MD effect/non-effect allele orientation.
 
-Result3 itself had the wrong MD Z-score direction. Its matched SNPs and
-two-sided p-values are used for validation, while the corrected workflow
-reverses the Result3 Z direction.
+This isolates the harmonization correction. Across all 237 rows, input and
+matched SNP counts and two-sided p-values are identical to September, while
+both cell-component Z-scores are exact negatives of the September values.
+
+The previous scale-`0.001` Result3-compatible delivery is retained separately
+and is not overwritten.
 
 ## Directory layout
 
 ```text
 SMixcan_analysis_260927/
   README.md
-  docs/                         Current method and audit documentation
-  scripts/                      Executable workflow, Steps 1-5
-  inputs/                       September 2026 prediction weights
-  data/                         Compact inputs and EUR LD references
-  results/final_md/             Validated final MD result and diagnostics
-  MD_SMiXcan_delivery_Sinan_20261113/  Files prepared for collaborators
+  docs/                              Method and audit documentation
+  scripts/                           Executable workflow, Steps 1-5
+  inputs/                            September 2026 prediction weights
+  data/                              Compact inputs and EUR LD references
+  results/final_md_scale0p1_20261116/ Primary scale-0.1 corrected result
+  results/final_md/                   Previous scale-0.001 result, unchanged
+  MD_SMiXcan_delivery_Sinan_20261116_scale0p1/
+  MD_SMiXcan_delivery_Sinan_20261113/
 ```
 
 Generated intermediate files are written to `work/` and
@@ -43,18 +47,16 @@ Prediction weights:
 inputs/mixcan_predixcan_weights_v3_2026-09-21.csv
 ```
 
-The repository includes compact DA, NDA, PMD, BCAC overall, and BCAC subtype
-inputs as well as per-gene `.bim` and `_012.raw` EUR reference files for all 21
-genes.
-
-The Result3 validation benchmark is:
+The primary Step 5 inputs are:
 
 ```text
-data/reference/result3_md_wrong_direction_benchmark.csv
+data/derived/md_results_corrected_reg0p1_all_models.csv
+data/reference/september_2026_md_wrong_direction_benchmark.csv
 ```
 
-The benchmark is retained only to check matched SNP counts, p-values, and the
-expected sign reversal. It must not be used as the corrected direction output.
+The repository also includes compact DA, NDA, PMD, BCAC overall, and BCAC
+subtype inputs and per-gene `.bim` and `_012.raw` EUR reference files for all
+21 genes.
 
 ## Run the complete workflow
 
@@ -70,9 +72,10 @@ The runner performs:
 2. reproducibility-input checks;
 3. MD, BCAC overall, and BCAC subtype association analysis;
 4. combination of association outputs;
-5. construction and validation of the final Result3-compatible MD table.
+5. construction and validation of the scale-`0.1` September-compatible MD
+   correction.
 
-The default association settings are fixed regularization with scale `0.001`.
+The default association setting is fixed regularization scale `0.1`.
 
 ## Run individual steps
 
@@ -105,27 +108,28 @@ results/current_run/
   weight_coverage_manifest.csv
 ```
 
-Validated final MD outputs:
+Primary corrected MD outputs:
 
 ```text
-results/final_md/
-  smixcan_result3_method_direction_corrected.csv
-  predixcanlike_result_direction_corrected.csv
-  result3_overlap_direction_validation.csv
+results/final_md_scale0p1_20261116/
+  smixcan_september_direction_corrected_scale0p1.csv
+  predixcanlike_september_direction_corrected_scale0p1.csv
+  september_direction_validation.csv
   validation_summary.csv
 ```
 
-The final S-MiXcan table contains 177 rows: 123 Result3-overlap rows and 54
-rows for six newly added genes. The separate PrediXcan-like comparator contains
-60 rows for 20 genes. Neither table contains multiple-testing columns.
+The S-MiXcan table contains 177 rows for epithelial, fibroblast, and adipose
+models. The separate PrediXcan-like comparator contains 60 rows. Neither table
+contains multiple-testing columns.
 
 ## Acceptance criteria
 
-For all 123 Result3-overlap rows:
+For all 237 rows:
 
-- matched SNP counts equal Result3;
-- `p_join` equals Result3 within `1e-12`;
-- corrected `Z_cell_1` equals negative Result3 `Z_1_join` within `1e-12`;
-- corrected `Z_cell_2` equals negative Result3 `Z_2_join` within `1e-12`.
+- input SNP counts equal September;
+- matched SNP counts equal September;
+- `p_cell_1`, `p_cell_2`, and `p_join` equal September within `1e-12`;
+- corrected `Z_cell_1` equals negative September `Z_cell_1` within `1e-12`;
+- corrected `Z_cell_2` equals negative September `Z_cell_2` within `1e-12`.
 
-The Step 5 script enforces these checks and stops if any criterion fails.
+Step 5 enforces these checks and stops if any criterion fails.

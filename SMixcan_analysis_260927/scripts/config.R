@@ -89,7 +89,7 @@ bcac_n_case <- 106278
 bcac_n_control <- 91477
 
 regularization_mode <- Sys.getenv("SMIXCAN_REGULARIZATION", unset = "fixed")
-regularization_scale <- as.numeric(Sys.getenv("SMIXCAN_REG_SCALE", unset = "0.001"))
+regularization_scale <- as.numeric(Sys.getenv("SMIXCAN_REG_SCALE", unset = "0.1"))
 condition_max <- as.numeric(Sys.getenv("SMIXCAN_CONDITION_MAX", unset = "100"))
 try_download_missing_reference <- tolower(Sys.getenv(
   "MD_BCAC_TRY_DOWNLOAD_MISSING_REF",
