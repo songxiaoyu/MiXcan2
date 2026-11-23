@@ -1,0 +1,9 @@
+# Intermediate files written by the pipeline
+work/
+# Full GWAS downloads must never be committed
+*.txt.gz
+# PLINK by-products
+data/ld_reference/*.bed
+data/ld_reference/*.fam
+data/ld_reference/*.log
+.DS_Store
