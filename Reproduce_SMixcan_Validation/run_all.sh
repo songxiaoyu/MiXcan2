@@ -3,7 +3,7 @@
 # Run the complete S-MiXcan validation pipeline:
 #   1. prepare and check the prediction weights
 #   2. S-MiXcan association tests (MD, BCAC overall, BCAC subtypes)
-#   3. write the final MD result tables
+#   3. check and write the final MD and BCAC result tables
 #
 # Optional input rebuilding runs first only if the full GWAS folders are given:
 #   SMIXCAN_FULL_BCAC_DIR=...  rebuild data/gwas_bcac/ from the full BCAC files
@@ -28,7 +28,7 @@ if [[ -n "${SMIXCAN_FULL_MD_DIR:-}" ]]; then
 fi
 
 Rscript "${SCRIPTS}/02_run_associations.R"
-Rscript "${SCRIPTS}/03_write_md_results.R"
+Rscript "${SCRIPTS}/03_write_results.R"
 
 echo "Association results : ${WORKFLOW_DIR}/work/associations/"
-echo "Final MD results    : ${WORKFLOW_DIR}/results/"
+echo "Final results       : ${WORKFLOW_DIR}/results/"

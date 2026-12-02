@@ -85,11 +85,12 @@ bash Reproduce_SMixcan_Validation/run_all.sh
 ```
 
 Three steps: prepare weights → S-MiXcan association tests (MD and BCAC) →
-write the final MD result tables. All inputs are included.
+write the final MD and breast-cancer result tables. All inputs are included.
 
 **Final results:** [`Reproduce_SMixcan_Validation/results/`](Reproduce_SMixcan_Validation/results/)
-— 177 S-MiXcan rows (21 genes, epithelial/fibroblast/adipose models) and 60
-PrediXcan-like rows across DA, NDA, and PMD.
+— S-MiXcan (21 genes; epithelial, fibroblast, adipose models) and
+PrediXcan-like results for mammographic density (DA, NDA, PMD) and for BCAC
+breast cancer (overall and five subtypes).
 
 Details, column definitions, and a results summary are in
 [`Reproduce_SMixcan_Validation/README.html`](Reproduce_SMixcan_Validation/README.html).
